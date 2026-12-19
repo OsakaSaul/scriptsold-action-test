@@ -1,0 +1,20 @@
+name: Dead API check
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+  security-events: write
+
+jobs:
+  scriptsold:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: OsakaSaul/scriptsold-action@v0
+        with:
+          fail-on: scheduled
+          days: 90
